@@ -5,12 +5,14 @@ if (menuToggle && navMenu) {
   menuToggle.addEventListener('click', () => {
     const isOpen = navMenu.classList.toggle('active');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
   });
 
   navMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('active');
       menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu');
     });
   });
 }
@@ -80,10 +82,13 @@ const openChecklistModal = document.getElementById('openChecklistModal');
 const closeChecklistModal = document.getElementById('closeChecklistModal');
 const checklistModal = document.getElementById('checklistModal');
 const checklistForm = document.getElementById('checklistForm');
+let previouslyFocusedElement = null;
 
 function openModal() {
   if (!checklistModal) return;
+  previouslyFocusedElement = document.activeElement;
   checklistModal.classList.add('active');
+  document.getElementById('closeChecklistModal')?.focus();
   checklistModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
 }
@@ -93,6 +98,7 @@ function closeModal() {
   checklistModal.classList.remove('active');
   checklistModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  previouslyFocusedElement?.focus();
 }
 
 if (openChecklistModal) {
@@ -141,14 +147,26 @@ if (checklistForm) {
         body: JSON.stringify(formData)
       });
 
-      window.open(checklistPdfUrl, "_blank");
-      checklistModal.classList.remove("active");
+      // no-cors não permite confirmar se o servidor gravou os dados.
+      // A abertura ocorre por link na própria página, evitando pop-ups bloqueados.
+      const existingLink = document.getElementById('checklistDownloadLink');
+      if (existingLink) existingLink.remove();
+      const link = document.createElement('a');
+      link.id = 'checklistDownloadLink';
+      link.href = checklistPdfUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Abrir checklist em PDF';
+      link.className = 'btn btn-primary full';
+      link.style.marginTop = '14px';
+      checklistForm.after(link);
+      submitButton.textContent = 'Dados enviados; abra o checklist abaixo';
       checklistForm.reset();
 
     } catch (error) {
       alert("Não foi possível enviar seus dados. Tente novamente.");
     } finally {
-      submitButton.textContent = "Acessar checklist agora";
+      if (!document.getElementById("checklistDownloadLink")) submitButton.textContent = "Acessar checklist agora";
       submitButton.disabled = false;
     }
   });
