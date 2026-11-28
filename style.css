@@ -124,3 +124,120 @@ body.modal-open{overflow:hidden}
 
 @media(max-width:900px){.menu-toggle{display:block}.nav-menu{position:absolute;top:82px;left:0;right:0;background:#02040a;border-bottom:1px solid var(--line);display:none;flex-direction:column;padding:22px}.nav-menu.active{display:flex}.calculator-card,.two-columns,.expert-grid{grid-template-columns:1fr}.hero-grid{flex-direction:column}.cards-grid{grid-template-columns:1fr 1fr}.lead-box{flex-direction:column;align-items:flex-start}.footer-inner{flex-direction:column;text-align:center}.calculator-form{grid-template-columns:1fr}.result-numbers{grid-template-columns:1fr}.section-pad{padding:64px 0}.brand img{width:165px}}
 @media(max-width:560px){.cards-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}.header-inner{min-height:76px}.nav-menu{top:76px}h1{font-size:2.45rem}.calculator-card{padding:18px;border-radius:24px}.expert-image img{max-height:520px}.whatsapp-float{width:58px;height:58px;right:16px;bottom:16px}}
+
+
+/* Alçar 2.0 — Premium Escuro | Refinamento visual responsivo */
+:root{
+  --bg:#090d12;
+  --bg-soft:#111821;
+  --card:#151d27;
+  --card-2:#1a2530;
+  --blue:#3678b9;
+  --blue-2:#80add3;
+  --text:#f3f5f7;
+  --muted:#aeb9c4;
+  --line:rgba(172,194,213,.17);
+  --warm:#d8b995;
+}
+body{
+  background:radial-gradient(ellipse at 75% -15%,rgba(48,87,126,.12),transparent 50%),var(--bg);
+}
+.site-header{background:rgba(9,13,18,.94)}
+.section-pad{padding:clamp(64px,7vw,104px) 0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.13}
+h1{font-size:clamp(2.2rem,4.6vw,4.55rem);max-width:900px}
+h2{font-size:clamp(1.9rem,3.3vw,3.25rem)}
+p{line-height:1.75}
+.eyebrow{letter-spacing:.16em;font-size:.72rem;color:var(--blue-2)}
+.hero{padding-top:clamp(38px,6vw,80px)}
+.hero-grid{gap:clamp(30px,5vw,62px)}
+.hero-image-card{
+  border-radius:18px;
+  box-shadow:0 24px 65px rgba(0,0,0,.3);
+  border-color:rgba(255,255,255,.11);
+}
+.hero-image-card img{filter:saturate(.88) contrast(1.02)}
+.hero-copy p{max-width:680px}
+.btn{
+  border-radius:10px;
+  font-weight:700;
+  box-shadow:none;
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.btn-primary{background:#3477b6}
+.btn-primary:hover{background:#4388c8}
+.btn-outline{border-color:rgba(195,210,222,.3);background:transparent}
+.glow,.glow-card{box-shadow:none}
+.calculator-section{background:#101721}
+.calculator-card{
+  background:#171f29;
+  border-color:rgba(195,210,222,.14);
+  border-radius:18px;
+  padding:clamp(18px,3vw,36px);
+  gap:clamp(20px,3vw,38px);
+}
+.field input,.field select{
+  background:#0d131b;
+  border-color:rgba(195,210,222,.23);
+  border-radius:9px;
+}
+.calculator-result{
+  border-radius:12px;
+  background:#101721;
+  border-color:rgba(195,210,222,.15);
+}
+.result-box{border-radius:10px;background:#192431}
+.problem-list article,.service-card,details{
+  background:#141c26;
+  border-color:rgba(195,210,222,.13);
+  border-radius:12px;
+}
+.problem-list article{padding:26px}
+.service-card{padding:26px}
+.lead-box{
+  background:#17222e;
+  border-radius:16px;
+  box-shadow:none;
+}
+.expert-image{filter:none}
+.faq-section{background:#0d131b}
+.site-footer{background:#080b10}
+.whatsapp-float{box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.modal-overlay{backdrop-filter:blur(5px)}
+.modal-box{
+  background:#141d27;
+  border-color:rgba(195,210,222,.2);
+  border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.55);
+  max-height:min(90vh,850px);
+  overflow-y:auto;
+}
+.modal-box input,.modal-box select{border-radius:9px}
+:where(a,button,input,select,summary):focus-visible{
+  outline:3px solid #8cbde8;
+  outline-offset:3px;
+}
+#calculadora,#parceiros,#servicos,#expert,#faq{scroll-margin-top:100px}
+@media(max-width:900px){
+  .nav-menu{top:100%;background:#101721}
+  .calculator-card{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .section-pad{padding:58px 0}
+  .container{width:min(1120px,90%)}
+  .cards-grid{grid-template-columns:1fr}
+  .hero-copy{text-align:left}
+  .hero-copy p{margin-left:0;margin-right:0}
+  .hero-actions{justify-content:flex-start}
+  .calculator-card{padding:18px}
+  .calculator-result{padding:20px}
+  .lead-box{padding:24px}
+  .modal-box{padding:25px 20px}
+  .nav-menu{top:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
